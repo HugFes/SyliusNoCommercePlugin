@@ -13,11 +13,11 @@ Basically it disables the routes and updates the admin and frontend templates.
 
 ## Compatibility
 
-| Sylius Version | PHP Version     |
-|----------------|-----------------|
-| 1.12           | 8.1 - 8.2 - 8.3 |
-| 1.13           | 8.1 - 8.2 - 8.3 |
-| 1.14           | 8.1 - 8.2 - 8.3 |
+| Sylius Version | PHP Version    |
+|----------------|----------------|
+| 2.0            | 8.2 - 8.3      |
+| 2.1            | 8.2 - 8.3      |
+| 2.2            | 8.2 - 8.3      |
 
 ## Installation
 
@@ -87,12 +87,6 @@ Use a different trait for your `src/Kernel.php`:
 ```
 
 (don't forget the `use MonsieurBiz\SyliusNoCommercePlugin\Kernel\SyliusNoCommerceKernelTrait;` statement or course).
-
-Copy the templates we override:
-
-```bash
-cp -Rv vendor/monsieurbiz/sylius-no-commerce-plugin/src/Resources/templates/* templates/
-```
 
 Create the new migrations, and run them:
 

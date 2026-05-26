@@ -15,7 +15,7 @@ namespace MonsieurBiz\SyliusNoCommercePlugin\Collector;
 
 use MonsieurBiz\SyliusNoCommercePlugin\Context\NoCurrencyContext;
 use MonsieurBiz\SyliusNoCommercePlugin\Provider\FeaturesProviderInterface;
-use Sylius\Bundle\CoreBundle\Application\Kernel;
+use Sylius\Bundle\CoreBundle\SyliusCoreBundle;
 use Sylius\Component\Channel\Context\ChannelNotFoundException;
 use Sylius\Component\Core\Context\ShopperContextInterface;
 use Sylius\Component\Core\Model\ChannelInterface;
@@ -44,7 +44,7 @@ final class NoCommerceSyliusCollector extends DataCollector
         $this->shopperContext = $shopperContext;
         $this->featuresProvider = $featuresProvider;
         $this->data = [
-            'version' => Kernel::VERSION . ($this->featuresProvider->isNoCommerceEnabledForChannel() ? ' NoCommerce' : ''),
+            'version' => SyliusCoreBundle::VERSION . ($this->featuresProvider->isNoCommerceEnabledForChannel() ? ' NoCommerce' : ''),
             'base_currency_code' => null,
             'currency_code' => null,
             'default_locale_code' => $defaultLocaleCode,

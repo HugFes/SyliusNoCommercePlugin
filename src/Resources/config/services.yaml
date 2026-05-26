@@ -58,11 +58,19 @@ services:
             - '@MonsieurBiz\SyliusNoCommercePlugin\Context\NoCurrencyContext.inner'
             - '@monsieurbiz.no_commerce.provider.features_provider'
 
-    MonsieurBiz\SyliusNoCommercePlugin\Registry\TemplateBlockRegistryDecorator:
-        decorates: 'Sylius\Bundle\UiBundle\Registry\TemplateBlockRegistryInterface'
+    MonsieurBiz\SyliusNoCommercePlugin\Context\Channel\ChannelAdminEditionBasedRequestResolver:
         arguments:
-            $templateBlockRegistry: '@MonsieurBiz\SyliusNoCommercePlugin\Registry\TemplateBlockRegistryDecorator.inner'
-            $featuresProvider: '@monsieurbiz.no_commerce.provider.features_provider'
+            - '@sylius.repository.channel'
+        tags:
+            - { name: sylius.context.channel.request_based.resolver, priority: 100 }
+
+    MonsieurBiz\SyliusNoCommercePlugin\Registry\HookablesRegistryDecorator:
+        decorates: 'sylius_twig_hooks.registry.hookables'
+        arguments:
+            - '@MonsieurBiz\SyliusNoCommercePlugin\Registry\HookablesRegistryDecorator.inner'
+            - !tagged_iterator sylius_twig_hooks.hookable
+            - '@sylius_twig_hooks.merger.hookable'
+            - '@monsieurbiz.no_commerce.provider.features_provider'
 
     monsieurbiz.no_commerce.provider.features_provider:
         class: 'MonsieurBiz\SyliusNoCommercePlugin\Provider\FeaturesProvider'
